@@ -18,24 +18,13 @@ jobs:
         mv *.kt app/src/main/java/com/aitiznit/app/ 2>/dev/null || true
         mv proguard-rules.pro app/ 2>/dev/null || true
         mv build.gradle.kts app/ 2>/dev/null || true
-        cat << 'EOF' > settings.gradle.kts
-        pluginManagement {
-            repositories {
-                google()
-                mavenCentral()
-                gradlePluginPortal()
-            }
-        }
-        dependencyResolutionManagement {
-            repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
-            repositories {
-                google()
-                mavenCentral()
-            }
-        }
-        rootProject.name = "Ai-tiznit"
-        include(":app")
-        EOF
+        printf 'pluginManagement {\n  repositories {\n    google()\n    mavenCentral()\n    gradlePluginPortal()\n  }\n}\ndependencyResolutionManagement {\n  repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)\n  repositories {\n    google()\n    mavenCentral()\n  }\n}\nrootProject.name = "Ai-tiznit"\ninclude(":app")\n' > settings.gradle.kts
+        echo "--- ROOT FILES ---"
+        ls -la
+        echo "--- APP FILES ---"
+        ls -la app/
+        echo "--- SETTINGS ---"
+        cat settings.gradle.kts
 
     - name: Set up JDK
       uses: actions/setup-java@v4
