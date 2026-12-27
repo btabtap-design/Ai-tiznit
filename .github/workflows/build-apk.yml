@@ -18,9 +18,24 @@ jobs:
         mv *.kt app/src/main/java/com/aitiznit/app/ 2>/dev/null || true
         mv proguard-rules.pro app/ 2>/dev/null || true
         mv build.gradle.kts app/ 2>/dev/null || true
-        if [ -f settings.gradle.kts ]; then
-          echo 'include(":app")' > settings.gradle.kts
-        fi
+        cat << 'EOF' > settings.gradle.kts
+        pluginManagement {
+            repositories {
+                google()
+                mavenCentral()
+                gradlePluginPortal()
+            }
+        }
+        dependencyResolutionManagement {
+            repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+            repositories {
+                google()
+                mavenCentral()
+            }
+        }
+        rootProject.name = "Ai-tiznit"
+        include(":app")
+        EOF
 
     - name: Set up JDK
       uses: actions/setup-java@v4
@@ -32,7 +47,7 @@ jobs:
       run: sudo apt-get update && sudo apt-get install -y gradle
 
     - name: Build with Gradle
-      run: gradle assembleDebug
+      run: gradle :app:assembleDebug --stacktrace
 
     - name: Upload APK
       uses: actions/upload-artifact@v4
